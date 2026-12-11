@@ -58,3 +58,11 @@ class Examen(models.Model):
                     ) or _('Autogenerado')
                 )
         return super().create(vals_list)
+
+    @api.depends('name', 'carnet')
+    def _compute_display_name(self):
+        for examen in self:
+            examen.display_name = (
+                f"Código Examen: {examen.name or ''} - "
+                f"Carnet: {examen.carnet or ''}"
+            )

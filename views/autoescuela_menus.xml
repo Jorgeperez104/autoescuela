@@ -24,11 +24,14 @@
         <field name="view_mode">tree,form</field>
     </record>
 
-    <record id="action_examenes"
-            model="ir.actions.act_window">
+    <record id="action_examenes" model="ir.actions.act_window">
         <field name="name">Exámenes por Alumno</field>
         <field name="res_model">autoescuela.examen</field>
         <field name="view_mode">tree,form,calendar</field>
+        <field name="search_view_id" ref="view_examen_search"/>
+        <field name="context">
+            {'search_default_group_by_carnet': 1}
+        </field>
     </record>
 
     <!-- MENÚ PRINCIPAL -->

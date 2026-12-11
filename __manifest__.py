@@ -24,6 +24,8 @@ Aplicación para la gestión de una autoescuela
         'views/autoescuela_menus.xml'
         'views/autoescuela_autoescuela_view'
         'views/autoescuela_profesor_view'
+        'views/autoescuela_alumno_view'
+        'views/autoescuela_examen_view'
     ],
     'application': True,
     'installable': True,
