@@ -66,3 +66,5 @@ class Examen(models.Model):
                 f"Código Examen: {examen.name or ''} - "
                 f"Carnet: {examen.carnet or ''}"
             )
+
+    

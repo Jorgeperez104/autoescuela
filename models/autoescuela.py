@@ -26,7 +26,7 @@ class Autoescuela(models.Model):
         string = 'Telefono de contacto'
     )
 
-    profesor_ids = fileds.One2many(
+    profesor_ids = fields.One2many(
         'autoescuela.profesor',
         'autoescuela_id',
         string = 'Profesores'
