@@ -21,6 +21,7 @@ Aplicación para la gestión de una autoescuela
         'data/autoescuela_sequence.xml'
         'security/autoescuela_security.xml'
         'security/ir.model.access.csv'
+        'views/autoescuela_menus.xml'
     ],
     'application': True,
     'installable': True,

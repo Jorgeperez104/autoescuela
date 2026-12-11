@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ACCIONES -->
+
+    <record id="action_autoescuelas"
+            model="ir.actions.act_window">
+        <field name="name">Autoescuelas</field>
+        <field name="res_model">autoescuela.autoescuela</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_profesores"
+            model="ir.actions.act_window">
+        <field name="name">Profesores</field>
+        <field name="res_model">autoescuela.profesor</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_alumnos"
+            model="ir.actions.act_window">
+        <field name="name">Alumnos</field>
+        <field name="res_model">autoescuela.alumno</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_examenes"
+            model="ir.actions.act_window">
+        <field name="name">Exámenes por Alumno</field>
+        <field name="res_model">autoescuela.examen</field>
+        <field name="view_mode">tree,form,calendar</field>
+    </record>
+
+    <!-- MENÚ PRINCIPAL -->
+
+    <menuitem
+        id="menu_autoescuela_root"
+        name="Autoescuela"
+        sequence="10"
+    />
+
+    <!-- SUBMENÚS -->
+
+    <menuitem
+        id="menu_autoescuelas"
+        name="Autoescuelas"
+        parent="menu_autoescuela_root"
+        action="action_autoescuelas"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_profesores"
+        name="Profesores"
+        parent="menu_autoescuela_root"
+        action="action_profesores"
+        sequence="20"
+    />
+
+    <menuitem
+        id="menu_alumnos"
+        name="Alumnos"
+        parent="menu_autoescuela_root"
+        action="action_alumnos"
+        sequence="30"
+    />
+
+    <menuitem
+        id="menu_examenes"
+        name="Exámenes por Alumno"
+        parent="menu_autoescuela_root"
+        action="action_examenes"
+        sequence="40"
+    />
+
+</odoo>
