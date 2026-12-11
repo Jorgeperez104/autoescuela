@@ -17,7 +17,9 @@ Aplicación para la gestión de una autoescuela
     'depends': ['base'],
 
     # always loaded
-    'data': [],
+    'data': [
+        'data/autoescuela_sequence.xml'
+    ],
     'application': True,
     'installable': True,
     'license': 'LGPL-3',
