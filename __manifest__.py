@@ -19,6 +19,8 @@ Aplicación para la gestión de una autoescuela
     # always loaded
     'data': [
         'data/autoescuela_sequence.xml'
+        'security/autoescuela_security.xml'
+        'security/ir.model.access.csv'
     ],
     'application': True,
     'installable': True,
