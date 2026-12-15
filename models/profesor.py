@@ -44,6 +44,14 @@ class Profesor(models.Model):
         string='Alumnos del profesor'
     )
 
+    _sql_constraints = [
+        (
+            'unique_dni',
+            'UNIQUE(dni)',
+            'El DNI del profesor ya existe. Debe ser único.'
+        ),
+    ]
+
     @api.depends('incorporacion')
     def _compute_antiguedad(self):
         for profesor in self:
@@ -55,3 +63,5 @@ class Profesor(models.Model):
                 profesor.antiguedad = diferencia.years
             else:
                 profesor.antiguedad = 0
+
+    

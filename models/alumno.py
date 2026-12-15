@@ -38,3 +38,11 @@ class Alumno(models.Model):
     matricula = fields.Char(
         string='Número de matrícula'
     )
+
+    _sql_constraints = [
+        (
+            'unique_matricula',
+            'UNIQUE(matricula)',
+            'El número de matrícula ya existe. Debe ser único.'
+        ),
+    ]
