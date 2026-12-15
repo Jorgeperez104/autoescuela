@@ -1,12 +1,18 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-    <record id="group_autoescuela_gestor" model="res.groups">
-        <field name="name">Gestor</field>
-    </record>
+    <data>
 
-    <record id="group_autoescuela_director" model="res.groups">
-        <field name="name">Director</field>
-        <field name="implied_ids"
-               eval="[(4, ref('group_autoescuela_gestor'))]"/>
-    </record>
+        <!-- Grupo Gestor -->
+        <record id="group_autoescuela_gestor" model="res.groups">
+            <field name="name">Gestor</field>
+        </record>
+
+        <!-- Grupo Director: hereda los permisos de Gestor -->
+        <record id="group_autoescuela_director" model="res.groups">
+            <field name="name">Director</field>
+            <field name="implied_ids"
+                   eval="[(4, ref('autoescuela.group_autoescuela_gestor'))]"/>
+        </record>
+
+    </data>
 </odoo>

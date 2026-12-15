@@ -8,11 +8,13 @@ class Examen(models.Model):
     name = fields.Char(
         string='Código del Examen',
         default=lambda self: _('Autogenerado'),
-        readonly=True,
-        copy=False
+        copy=False,
+        readonly=True
     )
 
-    fecha = fields.Date(string='Fecha del examen')
+    fecha = fields.Date(
+        string='Fecha del examen'
+    )
 
     autoescuela_ids = fields.Many2many(
         'autoescuela.autoescuela',
@@ -35,35 +37,38 @@ class Examen(models.Model):
     )
 
     precio = fields.Monetary(
-        string='Precio del Examen',
+        string='Precio',
         currency_field='moneda_id'
     )
 
-    clases = fields.Integer(string='Número de clases')
-
-    carnet = fields.Char(
-        string='Tipo de carnet',
-        help='Ejemplos: AM, A1, A2, A, B, C o D.'
+    clases = fields.Integer(
+        string='Número de clases'
     )
 
-    aprobado = fields.Boolean(string='Aprobado')
+    carnet = fields.Char(
+        string='Carnet',
+        help='Valores recomendados: AM, A1, A2, A, B, C, D y E.'
+    )
+
+    aprobado = fields.Boolean(
+        string='Aprobado'
+    )
 
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
             if vals.get('name', _('Autogenerado')) == _('Autogenerado'):
-                vals['name'] = (
-                    self.env['ir.sequence'].next_by_code(
-                        'autoescuela.examen'
-                    ) or _('Autogenerado')
-                )
+                vals['name'] = self.env['ir.sequence'].next_by_code(
+                    'autoescuela.examen'
+                ) or _('Nuevo')
+
         return super().create(vals_list)
 
     @api.depends('name', 'carnet')
     def _compute_display_name(self):
         for examen in self:
             examen.display_name = (
-                f"Código Examen: {examen.name or ''} - "
+                f"Código Examen: {examen.name} - "
                 f"Carnet: {examen.carnet or ''}"
             )
 

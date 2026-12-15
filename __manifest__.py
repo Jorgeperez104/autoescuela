@@ -1,34 +1,24 @@
-# -*- coding: utf-8 -*-
 {
-    'name': "Autoescuela",
-
-    'summary': "Gestión de auroescuelas, profesores, alumnos y examenes",
-
-    'description': """
-Aplicación para la gestión de una autoescuela
-    """,
-
-    'author': "Equipo DAM",
-    
-    'category': 'Services',
+    'name': 'Autoescuela',
     'version': '1.0',
-
-    # any module necessary for this one to work correctly
-    'depends': ['base'],
-
-    # always loaded
-    'data': [
-        'data/autoescuela_sequence.xml',
-        'security/autoescuela_security.xml',
-        'security/ir.model.access.csv',
-        'views/autoescuela_menus.xml',
-        'views/autoescuela_autoescuela_view',
-        'views/autoescuela_profesor_view',
-        'views/autoescuela_alumno_view',
-        'views/autoescuela_examen_view',
-    ],
-    'application': True,
-    'installable': True,
+    'summary': 'Gestión de una autoescuela',
+    'description': 'Módulo para gestionar autoescuelas, profesores, alumnos y exámenes.',
+    'category': 'Services',
+    'author': 'Grupo DAM',
     'license': 'LGPL-3',
+    'depends': ['base'],
+    'data': [
+    'security/security.xml',
+    'security/ir.model.access.csv',
+    'data/autoescuela_sequence.xml',
+
+    'views/autoescuela_alumno_view.xml',
+    'views/autoescuela_autoescuela_view.xml',
+    'views/autoescuela_examen_view.xml',
+    'views/autoescuela_profesor_view.xml',
+    'views/autoescuela_menus.xml',
+    ],
+    'installable': True,
+    'application': True,
 }
 

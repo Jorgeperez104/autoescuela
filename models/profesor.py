@@ -1,5 +1,5 @@
 from odoo import models, fields, api
-from datetime import date
+from dateutil.relativedelta import relativedelta
 
 
 class Profesor(models.Model):
@@ -16,8 +16,13 @@ class Profesor(models.Model):
         required=True
     )
 
-    coche = fields.Char(string='Coche')
-    matricula = fields.Char(string='Matrícula del coche')
+    coche = fields.Char(
+        string='Coche del profesor'
+    )
+
+    matricula = fields.Char(
+        string='Matrícula del coche'
+    )
 
     autoescuela_id = fields.Many2one(
         'autoescuela.autoescuela',
@@ -36,18 +41,17 @@ class Profesor(models.Model):
     alumno_ids = fields.One2many(
         'autoescuela.alumno',
         'profesor_id',
-        string='Alumnos'
+        string='Alumnos del profesor'
     )
 
     @api.depends('incorporacion')
     def _compute_antiguedad(self):
-        hoy = date.today()
         for profesor in self:
             if profesor.incorporacion:
-                fecha = profesor.incorporacion
-                años = hoy.year - fecha.year
-                if (hoy.month, hoy.day) < (fecha.month, fecha.day):
-                    años -= 1
-                profesor.antiguedad = max(0, años)
+                diferencia = relativedelta(
+                    fields.Date.today(),
+                    profesor.incorporacion
+                )
+                profesor.antiguedad = diferencia.years
             else:
                 profesor.antiguedad = 0

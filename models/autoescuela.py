@@ -22,8 +22,12 @@ class Autoescuela(models.Model):
         string='Provincia'
     )
 
-    contacto = fields.Char(
-        string='Teléfono de contacto'
+    examen_ids = fields.Many2many(
+        'autoescuela.examen',
+        'autoescuela_examen_rel',
+        'autoescuela_id',
+        'examen_id',
+        string='Exámenes'
     )
 
     profesor_ids = fields.One2many(
@@ -38,10 +42,6 @@ class Autoescuela(models.Model):
         string='Alumnos'
     )
 
-    examen_ids = fields.Many2many(
-        'autoescuela.examen',
-        'autoescuela_examen_rel',
-        'autoescuela_id',
-        'examen_id',
-        string='Exámenes'
+    contacto = fields.Char(
+        string='Teléfono de contacto'
     )
