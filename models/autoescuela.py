@@ -5,37 +5,37 @@ class Autoescuela(models.Model):
     _name = 'autoescuela.autoescuela'
     _description = 'Autoescuela'
 
-    _name = fields.Char(
-        string = 'Nombre',
-        required = True
+    name = fields.Char(
+        string='Nombre',
+        required=True
     )
 
     domicilio = fields.Char(
-        string = 'Domicilio'
+        string='Domicilio'
     )
 
     localidad = fields.Char(
-        string = 'Localidad'
+        string='Localidad'
     )
 
     provincia = fields.Char(
-        string = 'Provincia'
+        string='Provincia'
     )
 
     contacto = fields.Char(
-        string = 'Telefono de contacto'
+        string='Teléfono de contacto'
     )
 
     profesor_ids = fields.One2many(
         'autoescuela.profesor',
         'autoescuela_id',
-        string = 'Profesores'
+        string='Profesores'
     )
 
     alumno_ids = fields.One2many(
         'autoescuela.alumno',
-        'autooescuela_id',
-        string = 'Alumnos'
+        'autoescuela_id',
+        string='Alumnos'
     )
 
     examen_ids = fields.Many2many(
@@ -43,5 +43,5 @@ class Autoescuela(models.Model):
         'autoescuela_examen_rel',
         'autoescuela_id',
         'examen_id',
-        string = 'Exámenes'
+        string='Exámenes'
     )
