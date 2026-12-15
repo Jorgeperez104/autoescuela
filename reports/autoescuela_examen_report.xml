@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!-- Informe HTML de Examen -->
+        <record id="action_report_examen_html" model="ir.actions.report">
+            <field name="name">Informe de Examen (HTML)</field>
+            <field name="model">autoescuela.examen</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">autoescuela.report_examen</field>
+            <field name="report_file">autoescuela.report_examen</field>
+            <field name="binding_model_id" ref="model_autoescuela_examen"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <!-- Informe PDF de Examen -->
+        <record id="action_report_examen_pdf" model="ir.actions.report">
+            <field name="name">Informe de Examen (PDF)</field>
+            <field name="model">autoescuela.examen</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">autoescuela.report_examen</field>
+            <field name="report_file">autoescuela.report_examen</field>
+            <field name="binding_model_id" ref="model_autoescuela_examen"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <!-- Plantilla del informe -->
+        <template id="report_examen">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <h2>Informe de Examen</h2>
+
+                            <h3>Información general</h3>
+                            <table class="table table-sm">
+                                <tr>
+                                    <th>Código del Examen</th>
+                                    <td><span t-field="o.name"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Fecha del Examen</th>
+                                    <td><span t-field="o.fecha"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Precio del Examen</th>
+                                    <td><span t-field="o.precio"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Moneda</th>
+                                    <td><span t-field="o.moneda_id"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Número de clases</th>
+                                    <td><span t-field="o.clases"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Tipo de Carnet</th>
+                                    <td><span t-field="o.carnet"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Aprobado</th>
+                                    <td><span t-field="o.aprobado"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Alumno</th>
+                                    <td><span t-field="o.alumno_id"/></td>
+                                </tr>
+                            </table>
+
+                            <h3>Autoescuelas asociadas</h3>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Domicilio</th>
+                                        <th>Localidad</th>
+                                        <th>Provincia</th>
+                                        <th>Contacto</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o.autoescuela_ids" t-as="autoescuela">
+                                        <td><span t-field="autoescuela.name"/></td>
+                                        <td><span t-field="autoescuela.domicilio"/></td>
+                                        <td><span t-field="autoescuela.localidad"/></td>
+                                        <td><span t-field="autoescuela.provincia"/></td>
+                                        <td><span t-field="autoescuela.contacto"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+    </data>
+</odoo>
